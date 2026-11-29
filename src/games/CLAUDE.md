@@ -667,6 +667,31 @@ rules as played.
 - **Saved packed**: two bits a point, so 19x19 is a hundred bytes. Undo is
   not saved. The lobby's chips are, and come back whatever else does.
 
+## X & O Plus
+
+Three games on one grid, split like the board games: `TttPlusRules` (the
+rules of Infinite, Cover-up and Memory, and both computer strengths -- pure,
+host-tested by `test/host/tttplus_rules_test.cpp`), `TttPlusGame.cpp` (flow
+and input), `TttPlusDraw.cpp` (every pixel), over the rectangles and colours
+in `TttPlusLayout.h`. `TttPlusRules.h` states the rules as played.
+
+- **Legality has one definition: `Ttp::legal()`, and one way to move:
+  `Ttp::play()`**, which refuses an illegal move and changes nothing. In
+  Infinite the oldest mark leaves BEFORE the line is checked, and the cell it
+  leaves may be taken by the same move.
+- **The computer decides in one call, inside a frame.** Hard searches a fixed
+  depth (three plies in Infinite, two in Cover-up), chosen by measurement: the
+  host test prints the worst decision, and a deeper search was 19ms on a desk,
+  which is several frames on the device. Make it stronger by searching across
+  frames, as Chess does, never by deepening the one call.
+- **Repaint is per cell.** `cellLook()` is everything a cell shows as one
+  number; a cell is painted whole, idempotently, only when it changes. The
+  faded mark is part of the look, so the cell that fades repaints with the
+  move that faded it. `markFullDirty()` is for entering the menu or a game.
+- **Memory's sequence is `memoryCell(seed, i)`**: a pure function, so a miss
+  replays the same level's same cells, and a new level is the old one with one
+  cell more.
+
 ## Tracing games
 
 `LetterTracer` is the finger-tracing engine: waypoint resampling, hit testing,

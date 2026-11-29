@@ -6,6 +6,17 @@ In development on `dev`. Nothing here has shipped; the version carries the
 `-SNAPSHOT` suffix so a board on a desk cannot be mistaken for a release, and
 `release.yml` refuses to publish a tag whose version carries it.
 
+**X & O Plus, a new game: three games on one 3x3 grid.** *Infinite* -- each
+side keeps three marks, and placing a fourth takes the oldest away; the mark
+about to leave is drawn faded, so the rule can be seen rather than read.
+*Cover-up* -- six pieces a side in three sizes, and a bigger piece may cover
+a smaller one of either colour. *Memory* -- pads light up in a growing
+sequence to repeat, over nine levels. Infinite and Cover-up are against the
+robot (Easy or Hard) or a second player on the same console. The rules and
+both computer strengths are pure C++ in `TttPlusRules`, host-tested by
+`test/host/tttplus_rules_test.cpp`, which plays thousands of games and
+measures the worst decision so the computer stays inside a frame.
+
 `Board::compareVersions()` sorts a pre-release before the release of the same
 number, so a console on this build is correctly told that nothing newer
 exists rather than being nagged all cycle to install a version it is ahead of.

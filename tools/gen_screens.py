@@ -2487,6 +2487,61 @@ def tictactoe(marks=None, status="X turn"):
     return im
 
 
+# X & O Plus, Infinite mode: TttPlusLayout.h's geometry. A 192px board of
+# 64px cells at (10, 38), the panel to its right, the oldest mark of the side
+# to move drawn faded because it leaves on that side's next move.
+TTTP_X, TTTP_O = (232, 72, 60), (40, 140, 240)
+
+
+def _tttp_mark(d, side, cx, cy, r, col, ground):
+    if side == "X":
+        t = 3 if r >= 17 else 2
+        for o in range(-t, t + 1):
+            d.line([(cx - r + o, cy - r), (cx + r + o, cy + r)], fill=col)
+            d.line([(cx + r + o, cy - r), (cx - r + o, cy + r)], fill=col)
+    else:
+        t = 6 if r >= 17 else 4
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col)
+        d.ellipse([cx - r + t, cy - r + t, cx + r - t, cy + r - t], fill=ground)
+
+
+def _tttp_fade(col, ground):
+    return tuple(c + (g - c) * 5 // 8 for c, g in zip(col, ground))
+
+
+def tttplus(marks=None, fading=None, turn="X", status="Your turn", tally=(0, 0)):
+    im, d = blank(); topbar(d, "X & O Plus")
+    bx, by, cell = 10, 38, 64
+    d.rounded_rectangle([bx - 4, by - 4, bx + 3 * cell + 3, by + 3 * cell + 3], 8, fill=PANEL)
+    for i in range(1, 3):
+        d.rectangle([bx + i * cell - 2, by, bx + i * cell + 1, by + 3 * cell - 1], fill=OUTLINE)
+        d.rectangle([bx, by + i * cell - 2, bx + 3 * cell - 1, by + i * cell + 1], fill=OUTLINE)
+    marks = {0: "X", 4: "X", 2: "O", 7: "O", 8: "O", 6: "X"} if marks is None else marks
+    fading = 0 if fading is None and marks.get(0) == "X" else fading
+    for k, mk in marks.items():
+        cx, cy = bx + (k % 3) * cell + cell // 2, by + (k // 3) * cell + cell // 2
+        col = TTTP_X if mk == "X" else TTTP_O
+        if k == fading:
+            col = _tttp_fade(col, PANEL)
+        _tttp_mark(d, mk, cx, cy, 24, col, PANEL)
+    px, pw = bx + 3 * cell + 10, W - 8 - (bx + 3 * cell + 10)
+    d.rounded_rectangle([px, by, px + pw - 1, by + 47], 8, fill=SURFACE)
+    _tttp_mark(d, turn, px + pw // 2, by + 15, 10, TTTP_X if turn == "X" else TTTP_O, SURFACE)
+    tw = d.textlength(status, font=F2)
+    d.text((px + (pw - tw) / 2, by + 28), status, font=F2, fill=TEXT)
+    my = by + 48 + 6
+    for i, side in enumerate(("X", "O")):
+        y = my + 14 + i * 30
+        _tttp_mark(d, side, px + 16, y, 9, TTTP_X if side == "X" else TTTP_O, BG)
+        d.text((px + 34, y - 8), str(tally[i]), font=F2, fill=TEXT)
+    note = "3 marks each"
+    d.text((px + (pw - d.textlength(note, font=F1)) / 2, 196 - 6 - 13), note, font=F1, fill=MUTED)
+    half = (pw - 4) // 2
+    button(d, (px, 196, half, 34), "New", ACCENT, on_fill(ACCENT))
+    button(d, (px + pw - half, 196, half, 34), "Menu", SURFACE)
+    return im
+
+
 def memory(faces=None, pairs="Moves 3"):
     # The full board (levels 6-8), which keeps a best; below it the second
     # line names the level instead. Header text as MemoryGame draws it.
@@ -4743,6 +4798,7 @@ EXTRA_SCREENS = [
     ("about-build", about_build, "About: which build is on the device"),
     ("about-updates", about_updates, "About: whether a newer firmware exists"),
     ("tictactoe", tictactoe, "Tic-Tac-Toe"),
+    ("tttplus", tttplus, "X & O Plus: Infinite, the oldest mark fading"),
     ("memory", memory, "Memory Match"),
     ("math", math_game, "Math"),
     ("math-words", math_words, "Math: a word problem"),

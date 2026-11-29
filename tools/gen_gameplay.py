@@ -428,6 +428,38 @@ def tictactoe():
     return frames
 
 
+def tttplus():
+    """Infinite against the computer: each side keeps three marks, the oldest
+    of the side to move shown faded, and the fourth mark takes it away."""
+    def at(k):
+        return (10 + (k % 3) * 64 + 32, 38 + (k // 3) * 64 + 32)
+    # (the player's cell, the computer's reply); X always moves first.
+    plays = ((0, 4), (1, 2), (6, 3), (5, 8))
+    xs, os_, frames = [], [], []
+
+    def board(fade_x):
+        marks = {k: "X" for k in xs}
+        marks.update({k: "O" for k in os_})
+        fade = xs[0] if fade_x and len(xs) == 3 else None
+        return marks, fade
+
+    for mine, theirs in plays:
+        marks, fade = board(True)
+        before = gs.tttplus(marks, fade, "X", "Your turn")
+        xs.append(mine)
+        if len(xs) > 3:
+            xs.pop(0)
+        marks, _ = board(False)
+        mid = gs.tttplus(marks, None, "O", "Robot...")
+        frames += tap(before, mid, at(mine), wait=500, after_ms=650)
+        os_.append(theirs)
+        if len(os_) > 3:
+            os_.pop(0)
+    marks, fade = board(True)
+    frames.append((gs.tttplus(marks, fade, "X", "Your turn"), AFTER))
+    return frames
+
+
 def piano():
     kb_x, kb_w = 4, gs.W - 8
 
@@ -589,6 +621,7 @@ SEQUENCES = {
     "slide": slide,
     "oddone": oddone,
     "tictactoe": tictactoe,
+    "tttplus": tttplus,
     "piano": piano,
     "chess": chess,
     "seabattle": seabattle,

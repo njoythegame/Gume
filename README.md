@@ -4,7 +4,7 @@
 [![Pages](https://github.com/iamankushpandit/Gume/actions/workflows/pages.yml/badge.svg)](https://github.com/iamankushpandit/Gume/actions/workflows/pages.yml)
 [![Flash in browser](https://img.shields.io/badge/flash%20in%20browser-Web%20Serial-6f42c1)](https://iamankushpandit.github.io/Gume/)
 [![Version](https://img.shields.io/badge/version-5.15.0--SNAPSHOT-9a6700)](CHANGELOG.md)
-[![Games](https://img.shields.io/badge/games-40-2d7d9a)](#the-games)
+[![Games](https://img.shields.io/badge/games-41-2d7d9a)](#the-games)
 [![Platforms](https://img.shields.io/badge/runs%20on-ESP32%20boards%20%7C%20Attaky%20Cyber%20Deck%20Plus%20%7C%20Anbernic%20RG40XX%20V-e25822)](#pick-your-device)
 [![Framework](https://img.shields.io/badge/framework-Arduino%20%7C%20PlatformIO-orange)](https://platformio.org/)
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-00599c)](platformio.ini)
@@ -24,7 +24,7 @@
 **Discussion is open on Reddit:** [r/gume_braino](https://www.reddit.com/r/gume_braino/) —
 questions, ideas and feedback, in public, where the next person finds them.
 
-A 40-game learning console for young players. Hand it over and it boots into
+A 41-game learning console for young players. Hand it over and it boots into
 learning games and nothing else. The same firmware runs on three kinds of
 device:
 
@@ -51,7 +51,7 @@ no data collection.** Two radios exist and both are narrow by design:
 
 | | |
 |---|---|
-| Games | 40 |
+| Games | 41 |
 | Flash | 2,706,157 / 3,145,728 bytes of the app partition (**86.0%**) |
 | RAM | 95,108 / 327,680 bytes (**29.0%**) |
 | Artwork | 195 country flags, 50 state flags, 50 state outlines — about 755 KB (30% of the image) |
@@ -452,6 +452,7 @@ uses **adaptive difficulty** — see below.
 | **Maze** | Drag a dot to the exit | Fine motor control and route planning |
 | **Whack** | Tap the smiles before they vanish | Reaction time and visual scanning |
 | **Tic-Tac-Toe** | Two players | Turn-taking and blocking — best played with a grown-up |
+| **X & O Plus** | Three games on one 3x3 grid, against the robot (easy or hard) or a second player: **Infinite**, where each side keeps only three marks and the oldest one, drawn faded, leaves when the fourth goes down; **Cover-up**, with pieces in three sizes where a bigger piece may cover a smaller one of either colour; and **Memory**, where pads light up in a sequence to repeat, over nine levels that each add one more | Planning ahead when the board keeps changing, seeing a threat before it is a line, and holding a growing sequence in working memory. Every rule is shown rather than written, so a player who cannot read yet can still play |
 | **Trace** | Trace uppercase, lowercase, digits and fifty-four short printed words following dots. A numbered arrow beside each stroke, outside the letter, shows where it starts and which way it goes, with an extra arrow at a sharp turn like the top of an A. Words are spelled out of the same lowercase letters, so a young player writes 'cat' with the strokes they practised on c, a and t. Six stages: capitals, small letters, numbers and words, each finished by tracing it through; then less help, with no arrows; then from memory, with only the start ring and the next dot. Every tab is open at every stage, and each player's stage is kept between visits | Letter formation and stroke order, with Again and Next controls so a player can repeat any character, then putting letters together into words |
 | **GRE Words** | **Study** flips a card to its meaning and an example; **Quiz** asks over six levels: pick the meaning, with the wrong ones another part of speech; pick it from four of the same part of speech; pick the word from its meaning; pick the word that fills the gap in its own sentence; tell a word from its look-alikes, the words beside it in the alphabet; and all of them mixed | 250 GRE-level words. Each player's level is kept between visits and moves up or down with their quiz answers, every word comes up before any repeats, and a word missed or marked *Didn't* comes back a few words later. Aimed at an older player, not a younger one |
 | **Dice** | Pick one, two or three dice and throw them | A physical randomiser to play board games with when the real dice are lost. Keeps no score, because a best total would be luck |
@@ -740,6 +741,7 @@ One screen per game, in launcher order.
 </p>
 <p align="center">
   <img src="docs/screens/tictactoe.png" width="300" alt="Tic-Tac-Toe">
+  <img src="docs/screens/tttplus.png" width="300" alt="X & O Plus: Infinite, the oldest mark fading">
   <img src="docs/screens/trace.png" width="300" alt="Trace: uppercase and digits">
   <img src="docs/screens/trace-lower.png" width="300" alt="Trace: lowercase letters">
   <img src="docs/screens/trace-words.png" width="300" alt="Trace: printed words">
@@ -1598,7 +1600,7 @@ cmake --build build/host -j
 ./build/host/braino
 ```
 
-On the test bench, all 40 games, the launcher and every system screen run
+On the test bench, all 41 games, the launcher and every system screen run
 from the same code as on a board. The mouse is a finger on the glass. With a gamepad or the arrow
 keys, a cursor moves and A or Enter presses. B or Escape goes Home, and L1 and
 R1 (PageUp, PageDown) turn the launcher's pages. Settings

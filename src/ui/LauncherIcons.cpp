@@ -640,6 +640,18 @@ void drawLauncherIcon(Ui::Renderer& tft, LauncherIcon icon, const Rect& r,
             strokeDiag(tft, cx - 1, cy - 10, cx + 5, cy + 9, ink());
             strokeDiag(tft, cx + 12, cy - 10, cx + 6, cy + 9, ink());
             break;
+        case LauncherIcon::TttPlus:
+            /* Three marks growing in size, the smallest quiet: the game's two
+             * ideas (sizes, and the oldest mark fading) in one row. Rule 5:
+             * Tic-Tac-Toe's tile is a grid; nothing else here is a row of
+             * Xs and Os without one. */
+            strokeDiag(tft, cx - 17, cy - 3, cx - 11, cy + 3, steel());
+            strokeDiag(tft, cx - 11, cy - 3, cx - 17, cy + 3, steel());
+            strokeDiag(tft, cx - 7, cy - 6, cx + 3, cy + 4, snow());
+            strokeDiag(tft, cx + 3, cy - 6, cx - 7, cy + 4, snow());
+            tft.fillCircle(cx + 9, cy, 9, amber());
+            tft.fillCircle(cx + 9, cy, 5, fill);
+            break;
         case LauncherIcon::Profiles:
             tft.fillCircle(cx - 7, cy - 6, 6, snow());
             tft.fillCircle(cx - 7, cy + 8, 10, snow());
