@@ -276,16 +276,16 @@ void TttPlusGame::paintPanel(Ui::Renderer& tft) {
             case 23: text = "Again!"; break;
             case 24: text = "Great!"; break;
         }
-        tft.fillRoundRect(STATUS.x, STATUS.y, STATUS.w, STATUS.h, 8, Ui::surface());
-        const int16_t cx = static_cast<int16_t>(STATUS.x + STATUS.w / 2);
+        tft.fillRoundRect(STATUS_BOX.x, STATUS_BOX.y, STATUS_BOX.w, STATUS_BOX.h, 8, Ui::surface());
+        const int16_t cx = static_cast<int16_t>(STATUS_BOX.x + STATUS_BOX.w / 2);
         if (shown != Ttp::EMPTY) {
             /* Whose mark, above what it means: a player who cannot read yet
              * still sees which colour is up. */
-            drawMark(tft, shown, cx, STATUS.y + 15, 10, sideColor(shown), Ui::surface());
-            say(tft, text, cx, static_cast<int16_t>(STATUS.y + STATUS.h - 12), Ui::text(),
+            drawMark(tft, shown, cx, STATUS_BOX.y + 15, 10, sideColor(shown), Ui::surface());
+            say(tft, text, cx, static_cast<int16_t>(STATUS_BOX.y + STATUS_BOX.h - 12), Ui::text(),
                 Ui::surface(), 2, MC_DATUM);
         } else {
-            say(tft, text, cx, static_cast<int16_t>(STATUS.y + STATUS.h / 2), Ui::text(),
+            say(tft, text, cx, static_cast<int16_t>(STATUS_BOX.y + STATUS_BOX.h / 2), Ui::text(),
                 Ui::surface(), 2, MC_DATUM);
         }
     }

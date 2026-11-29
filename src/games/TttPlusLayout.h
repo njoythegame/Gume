@@ -30,7 +30,7 @@ constexpr int16_t CELL_INSET = GRID_LINE / 2;  // a cell's paint stays off them
 
 constexpr int16_t PANEL_X = BOARD_X + BOARD_SIZE + 10;
 constexpr int16_t PANEL_W = GAME_CANVAS_WIDTH - 8 - PANEL_X;
-constexpr Rect STATUS{PANEL_X, BOARD_Y, PANEL_W, 48};
+constexpr Rect STATUS_BOX{PANEL_X, BOARD_Y, PANEL_W, 48};
 
 constexpr int16_t BUTTON_H = 34;
 constexpr int16_t BUTTON_Y = BOARD_Y + BOARD_SIZE - BUTTON_H;
@@ -41,7 +41,7 @@ constexpr Rect MENU_BUTTON{static_cast<int16_t>(PANEL_X + PANEL_W - HALF_W), BUT
 
 // Between the status box and the buttons: the size pickers in Cover-up,
 // the tally and the level in the other two.
-constexpr int16_t MIDDLE_Y = STATUS.y + STATUS.h + 6;
+constexpr int16_t MIDDLE_Y = STATUS_BOX.y + STATUS_BOX.h + 6;
 constexpr int16_t MIDDLE_H = BUTTON_Y - 6 - MIDDLE_Y;
 constexpr Rect MIDDLE{PANEL_X, MIDDLE_Y, PANEL_W, MIDDLE_H};
 constexpr int16_t SIZE_GAP = 4;
